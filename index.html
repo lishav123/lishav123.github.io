@@ -1,11 +1,255 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
-  <title>Aishwaray Tiwary</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aishwaray Tiwary — software developer and AI/ML enthusiast building software, games, and intelligent systems." />
+  <meta name="theme-color" content="#080b18" />
+  <meta property="og:title" content="Aishwaray Tiwary | Software Developer & AI/ML Enthusiast" />
+  <meta property="og:description" content="Portfolio of Aishwaray Tiwary — software developer, AI/ML learner, game builder, and creative technologist." />
+  <meta property="og:type" content="website" />
+  <title>Aishwaray Tiwary | Software Developer & AI/ML Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Hi, I’m Aishwaray “Aish” Tiwary</h1>
-  <p>Developer · AI/ML Learner · Builder</p>
-  <p>This is my portfolio website.</p>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Aishwaray Tiwary home">
+      <span class="brand-mark">A</span>
+      <span class="brand-text">Aish</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">
+        <span class="theme-icon">☾</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-pad">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse-dot"></span> Final-year CSE student · AI/ML · Games · Software</p>
+        <h1>
+          Hi, I’m <span>Aishwaray</span> “Aish” Tiwary.
+          <br />I build <em id="typewriter">useful software.</em>
+        </h1>
+        <p class="hero-subtitle">
+          A software developer and AI/ML enthusiast who loves learning, drawing, anime, and building playful systems where code, intelligence, and game worlds meet.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="projects.html">View Projects</a>
+          <a class="btn ghost" href="Aishwaray_Tiwary_Resume.pdf" download>Download Resume</a>
+          <a class="btn subtle" href="mailto:aishwaraytiwary@gmail.com">Hire / Contact</a>
+        </div>
+        <div class="stat-row" aria-label="Quick profile stats">
+          <div><strong>2027</strong><span>B.Tech CSE</span></div>
+          <div><strong>AI + Games</strong><span>Main direction</span></div>
+          <div><strong>Open</strong><span>Internship / Freelance</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Anonymous hooded developer building a digital world" role="img">
+        <div class="holo-card card-one">
+          <span>ML</span>
+          <small>models</small>
+        </div>
+        <div class="holo-card card-two">
+          <span>Unity</span>
+          <small>worlds</small>
+        </div>
+        <div class="holo-card card-three">
+          <span>API</span>
+          <small>systems</small>
+        </div>
+
+        <div class="world-orbit">
+          <div class="planet">
+            <span class="continent c1"></span>
+            <span class="continent c2"></span>
+            <span class="continent c3"></span>
+          </div>
+          <span class="moon m1"></span>
+          <span class="moon m2"></span>
+        </div>
+
+        <div class="hoodie-figure">
+          <div class="hood"></div>
+          <div class="shadow-face"></div>
+          <div class="body"></div>
+          <div class="arm left-arm"></div>
+          <div class="arm right-arm"></div>
+          <div class="laptop">
+            <span></span>
+          </div>
+        </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+
+    <section class="section-pad about-grid" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">About</p>
+        <h2>Learning-first builder with anime-level curiosity.</h2>
+      </div>
+      <div class="about-card reveal">
+        <p>
+          I’m <strong>Aishwaray Tiwary</strong> — also known as <strong>Rishav Tiwari</strong> and <strong>Abhiyanata</strong>. I’m a final-year B.Tech CSE student at ITER, focused on software development, AI/ML, data science, and game development.
+        </p>
+        <p>
+          My current mission is to learn AI deeply enough to bring intelligent behavior into my own games and build practical products that people can actually use.
+        </p>
+      </div>
+      <div class="about-card accent-card reveal">
+        <h3>What I’m looking for</h3>
+        <p>
+          Paid internships, entry-level software/AI opportunities, freelance web projects, and collaborations where I can build, learn fast, and prove myself through real work.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad" id="skills">
+      <div class="section-heading center reveal">
+        <p class="eyebrow">Skill Stack</p>
+        <h2>Software core, AI brain, game-dev soul.</h2>
+        <p>Tools I use or am actively building with.</p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <span class="skill-icon">⌘</span>
+          <h3>Frontend</h3>
+          <p>HTML, CSS, JavaScript, React</p>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon">⚙</span>
+          <h3>Backend</h3>
+          <p>Node.js, FastAPI, MongoDB, MySQL</p>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon">✦</span>
+          <h3>AI / ML</h3>
+          <p>Python, ML, Deep Learning, PyTorch, LangChain, Hugging Face, CNNs, LLMs</p>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon">◈</span>
+          <h3>Game & Creative</h3>
+          <p>Unity, Pygame, drawing, game systems, anime-inspired visual thinking</p>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon">⌁</span>
+          <h3>Tools</h3>
+          <p>Git, GitHub, SQL, C/C++ for academics and fundamentals</p>
+        </article>
+        <article class="skill-card reveal">
+          <span class="skill-icon">☄</span>
+          <h3>Direction</h3>
+          <p>Building AI-powered apps, web tools, creative systems, and playable worlds</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad highlights" id="highlights">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Project Highlights</p>
+        <h2>Selected work from my current AI/ML journey.</h2>
+        <p>The full project page is coming soon, with categories and live demos.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-topline"><span>Computer Vision</span><small>PyTorch</small></div>
+          <h3>Malaria Detection with CNN</h3>
+          <p>Built and experimented with CNN architectures for medical image classification, reaching 93.69% accuracy on a balanced dataset.</p>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-topline"><span>LLM App</span><small>LangChain</small></div>
+          <h3>RAG Chatbot for Technical Docs</h3>
+          <p>Connected car manuals with LLMs using Retrieval-Augmented Generation and vector search to answer warning-related user questions.</p>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-topline"><span>NLP</span><small>Hugging Face</small></div>
+          <h3>Car Reviews AI Assistant</h3>
+          <p>Prototyped sentiment classification, translation, and summarization workflows using modern NLP models.</p>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-topline"><span>Data Science</span><small>Scikit-Learn</small></div>
+          <h3>Student Marks Prediction</h3>
+          <p>Built a regression pipeline with Lasso regression and MinMaxScaler, scoring 8.87 RMSE in a Kaggle-style task.</p>
+        </article>
+      </div>
+
+      <div class="center-block reveal">
+        <a class="btn primary" href="projects.html">Open Projects Page</a>
+      </div>
+    </section>
+
+    <section class="section-pad journey" id="journey">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Journey</p>
+        <h2>Current arc: student → builder → hired developer.</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <span>2023 — 2027</span>
+          <h3>B.Tech in CSE, Data Specialization</h3>
+          <p>ITER, Siksha ‘O’ Anusandhan University. Learning CS fundamentals, AI, ML, statistics, linear algebra, NLP, PySpark, and DSA.</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span>2024 — 2026</span>
+          <h3>ML + AI project phase</h3>
+          <p>Built projects across CNNs, RAG, NLP, OCR, crop prediction, and vision models while preparing for internship and entry-level opportunities.</p>
+        </article>
+        <article class="timeline-item reveal">
+          <span>Next</span>
+          <h3>AI inside games</h3>
+          <p>Exploring how AI agents, ML models, and game systems can create more alive, playful, and useful interactive experiences.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad contact" id="contact">
+      <div class="contact-panel reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Have an internship, freelance task, or weird idea?</h2>
+        <p>
+          I’m open to paid internships, freelance web/software work, AI/ML projects, and collaborations around games or creative technology.
+        </p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:aishwaraytiwary@gmail.com">Email Me</a>
+          <a class="btn ghost" href="https://github.com/lishav123" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/aishwaray-tiwary/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="link-card reveal">
+        <h3>Elsewhere</h3>
+        <a href="https://www.sololearn.com/en/profile/16966833" target="_blank" rel="noreferrer">SoloLearn</a>
+        <a href="projects.html">Projects page</a>
+        <a href="Aishwaray_Tiwary_Resume.pdf" download>Resume PDF</a>
+        <a href="mailto:aishwaraytiwary@gmail.com">aishwaraytiwary@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Aishwaray “Aish” Tiwary. Built with curiosity, code, and a little anime energy.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
