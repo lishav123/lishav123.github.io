@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">
+<defs>
+ <linearGradient id="sky" x2=".75" y2="1"><stop stop-color="#9dbaff"/><stop offset="1" stop-color="#4b59d5"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#fff" opacity=".19"/></pattern>
+ <filter id="lift" x="-40%" y="-50%" width="190%" height="230%"><feDropShadow dx="3" dy="16" stdDeviation="14" flood-color="#151133" flood-opacity=".32"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v380H0z"/><path fill="url(#grid)" d="M0 0h600v380H0z"/>
+<g filter="url(#lift)" transform="rotate(-8 300 190)"><rect x="94" y="72" width="407" height="241" rx="22" fill="#fff"/><path d="M141 109v159h311" fill="none" stroke="#c6d5fd" stroke-width="7"/><path d="m164 239 274-116" stroke="#495cda" stroke-width="8"/><circle cx="176" cy="212" r="11" fill="#f78146"/><circle cx="204" cy="242" r="11" fill="#f78146"/><circle cx="250" cy="170" r="11" fill="#f78146"/><circle cx="310" cy="202" r="11" fill="#f78146"/><circle cx="344" cy="139" r="11" fill="#f78146"/><circle cx="380" cy="167" r="11" fill="#f78146"/><circle cx="415" cy="110" r="11" fill="#f78146"/></g>
+</svg>

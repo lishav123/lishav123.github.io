@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">
+<defs>
+ <linearGradient id="sky" x2=".75" y2="1"><stop stop-color="#4945a7"/><stop offset="1" stop-color="#151731"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#fff" opacity=".19"/></pattern>
+ <filter id="lift" x="-40%" y="-50%" width="190%" height="230%"><feDropShadow dx="3" dy="16" stdDeviation="14" flood-color="#151133" flood-opacity=".32"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v380H0z"/><path fill="url(#grid)" d="M0 0h600v380H0z"/>
+<g filter="url(#lift)" transform="rotate(-6 300 190)">
+<rect x="74" y="67" width="447" height="251" rx="23" fill="#151629" stroke="#837deb" stroke-width="3"/>
+<circle cx="108" cy="100" r="7" fill="#ff745d"/><circle cx="132" cy="100" r="7" fill="#ffd36f"/><circle cx="156" cy="100" r="7" fill="#63e8bd"/>
+<path fill="none" stroke="#a499ff" stroke-width="8" stroke-linejoin="round" d="m108 144 17 15-17 15m29-1h29"/>
+<path stroke="#dedfff" stroke-width="12" d="M190 160h114m-196 49h165m-165 43h92"/>
+<path stroke="#67edca" stroke-width="12" d="M285 209h49m-121 43h66"/></g>
+<g stroke="#72fcda" stroke-width="15" fill="#1b2031"><path fill="none" d="M398 129v149m0-42c0-48 80-16 80-79"/><circle cx="398" cy="124" r="19"/><circle cx="398" cy="272" r="19"/><circle cx="478" cy="138" r="19"/></g>
+</svg>

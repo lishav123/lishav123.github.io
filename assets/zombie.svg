@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">
+<defs>
+ <linearGradient id="sky" x2=".75" y2="1"><stop stop-color="#4c2084"/><stop offset="1" stop-color="#f47161"/></linearGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#fff" opacity=".19"/></pattern>
+ <filter id="lift" x="-40%" y="-50%" width="190%" height="230%"><feDropShadow dx="3" dy="16" stdDeviation="14" flood-color="#151133" flood-opacity=".32"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v380H0z"/><path fill="url(#grid)" d="M0 0h600v380H0z"/>
+<circle cx="300" cy="189" r="145" fill="#ffcb70"/>
+<path fill="#28143e" d="M0 267h47v-70h36v-38h29v77h87v50h235v-61h32v-64h22v-31h21v78h47v-26h44v198H0Z"/>
+<g transform="translate(191 81) scale(11)">
+<path fill="#25173e" d="M4 0h11v2h3v3h1v8h-2v4h-2v2h4v2h1v7H0v-7h2v-2h3v-2H3v-4H1V4h3Z"/>
+<path fill="#83e576" d="M5 2h9v2h2v2h1v6h-2v3h-2v2H7v-2H5v-3H3V5h2Z"/>
+<path fill="#48aa6e" d="M14 4h2v2h1v6h-2v3h-2v2H7v-2h5v-3h2Z"/>
+<path fill="#28143e" d="M4 7h5v4H4zm7 0h4v4h-4zm-3 6h5v2H8zM7 2h3v2H7Z"/>
+<path fill="#fff6a0" d="M5 8h2v2H5zm7 1h2v1h-2zm-3 4h1v1H9z"/>
+<path fill="#9a73eb" d="M3 21h4v2h6v-2h4v2h1v5H2v-5h1z"/></g>
+<g stroke="white" fill="none" stroke-width="6"><circle cx="389" cy="155" r="78"/><path d="M389 54v52m0 98v52M288 155h52m98 0h52"/></g>
+</svg>

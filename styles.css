@@ -113,10 +113,6 @@ h2 svg { width: .785em; height: .785em }
 .cover { position: relative; aspect-ratio: 600/380; overflow: hidden; border-radius: 20px; background: var(--tint) }
 .cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
 .project-link:hover img { transform: scale(1.055) }
-.jet { display: grid; place-items: center; background: linear-gradient(150deg,#458ef6, #9cceff 65%,#e0ecff); container-type: inline-size }
-.jet::before { content: ""; position:absolute; inset: 0; background: linear-gradient(156deg,transparent 57%,#fff5 58%, transparent 59% 67%,#fff7 67.5%, transparent 68% 88%, #fffa) }
-.jet b { color: #fff; font-size: 18.5cqw; letter-spacing: -.08em; font-weight: 1000; transform: skew(-12deg) translateY(-28%) }
-.jet img { height: 94%; width: 94%; left: 4%; top: 10%; filter: drop-shadow(0 12px 14px #1c3c8059) }
 h3 { margin-top: 1em; letter-spacing: -.045em; font-weight: 650; font-size: clamp(22px,1.9vw,30px); line-height: 1.2; transition: color .25s }
 h3 svg { width: .85em; height: .85em }
 article p, .split p, dd { color: var(--muted); font-weight: 450 }
@@ -257,13 +253,8 @@ footer svg { transform: rotate(180deg) }
 .rows p { margin: 12px 0 14px; max-width: 69ch; text-wrap: pretty }
 .rows small { font-size: 14px; font-weight: 600 }
 .thumb { aspect-ratio: 600/380; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: #e7ddff; color: #7854bf; font-size: clamp(30px,4.4vw,64px) }
-.thumb svg { width: 1.12em; height: 1.12em; stroke-width: 1.55 }
-.thumb img { width: 100%; height: 100%; object-fit: cover }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block }
 .thumb.jetways { background: linear-gradient(160deg,#559dfa,#d7edff) }
-[data-category=tools] .thumb { background: #172623; color: #78eeba; font: 500 clamp(28px,3.5vw,50px)/1 Plex,monospace }
-.thumb.zombie { background: #ffe1b9; color: #f65a1d }
-.thumb.crops, .thumb.manager, .thumb.marks { background: #d6f5e3; color: #18715b }
-.thumb.malaria, .thumb.reviews { background: #ffdfd1; color: #be4214 }
 .refs { flex-direction: column; align-items: flex-end; gap: 10px; min-width: 110px }
 .refs a { font-size: 15px; font-weight: 650; gap: 6px; padding: 6px 0 }
 @media (max-width: 740px) {
@@ -273,9 +264,24 @@ footer svg { transform: rotate(180deg) }
   .filters span { width: 100%; margin-top: 9px; font-size: 13px }
   .rows { margin: 10px 0 26px }
   .rows article { grid-template-columns: 1fr; gap: 15px }
-  .rows .thumb { display: none }
-  .rows .thumb:has(img) { display: grid; width: 100% }
+  .rows .thumb { display: grid; width: 100% }
   .rows p { margin-block: 9px }
   .refs { flex-direction: row; gap: 20px }
   .refs a { padding: 4px 0 }
+}
+.filters { row-gap: 14px }
+.search { width: min(100%, 245px); border: 1px solid var(--outline); border-radius: 30px; padding: 12px 17px; color: var(--ink); background: transparent; font: inherit; font-size: 15px; margin-left: auto }
+.search::placeholder { color: var(--muted) }
+.filters span { margin-left: 5px; min-width: 84px; text-align: right }
+#empty button { text-decoration: underline; color: var(--hover) }
+@media (max-width: 960px) {
+  .search { flex: 1 0 70%; margin: 0; min-width: 0 }
+  .filters span { width: auto; margin: 0; min-width: 0 }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  body { cursor: url(assets/pointer.svg) 3 3, auto }
+  a, button:not(.stage) { cursor: url(assets/target.svg) 16 16, pointer }
+  .halo { pointer-events: none; position: fixed; z-index: 5; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #ff581a85; transition: transform 85ms ease-out }
+  .cover, .thumb { transition: transform .22s ease, box-shadow .25s ease }
+  .tilted :is(.cover,.thumb) { transform: perspective(740px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px); box-shadow: 0 14px 24px #1912281f }
 }

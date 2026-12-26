@@ -37,19 +37,73 @@ const filters = document.querySelector('.filters');
 if (filters) {
   const rows = document.querySelectorAll('[data-category]');
   const choices = filters.querySelectorAll('button');
-  function filterBy(category) {
+  const search = filters.querySelector('.search');
+  const empty = document.querySelector('#empty');
+  const url = new URL(location.href);
+  let category = url.searchParams.get('category');
+  if (!Array.from(choices).some(button => button.dataset.filter === category)) category = 'all';
+  search.value = url.searchParams.get('q') || '';
+
+  function refresh(save = true) {
+    const query = search.value.trim().toLowerCase();
     let count = 0;
     rows.forEach(row => {
-      row.hidden = category !== 'all' && row.dataset.category !== category;
+      const match = category === 'all' || row.dataset.category === category;
+      row.hidden = !match || !row.textContent.toLowerCase().includes(query);
       if (!row.hidden) count++;
     });
     choices.forEach(choice => choice.setAttribute('aria-pressed', choice.dataset.filter === category));
-    filters.querySelector('[role=status]').textContent = count + ' projects';
+    filters.querySelector('[role=status]').textContent = count === 1 ? '1 project' : count + ' projects';
+    empty.hidden = count !== 0;
+    if (save) {
+      url.hash = '';
+      if (category === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', category);
+      if (query) url.searchParams.set('q', search.value);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
   }
   filters.hidden = false;
   choices.forEach(choice => choice.addEventListener('click', () => {
-    filterBy(choice.dataset.filter);
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    category = choice.dataset.filter;
+    refresh();
   }));
-  filterBy('all');
+  search.addEventListener('input', () => refresh());
+  empty.querySelector('button').addEventListener('click', () => {
+    category = 'all';
+    search.value = '';
+    refresh();
+    search.focus();
+  });
+  refresh(false);
 }
+
+// Keep native selection, drag controls and touch interactions intact.
+const effects = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+const halo = document.createElement('div');
+halo.className = 'halo';
+halo.hidden = true;
+document.body.append(halo);
+function clearEffects() {
+  halo.hidden = true;
+  document.querySelector('.tilted')?.classList.remove('tilted');
+}
+effects.addEventListener('change', clearEffects);
+document.documentElement.addEventListener('pointerleave', clearEffects);
+window.addEventListener('blur', clearEffects);
+document.addEventListener('pointermove', event => {
+  if (!effects.matches || event.pointerType !== 'mouse') return;
+  const target = event.target;
+  const card = target.closest('.project-link, .rows article');
+  const old = document.querySelector('.tilted');
+  if (old && old !== card) old.classList.remove('tilted');
+  if (card) {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--rx', (0.5 - (event.clientY - rect.top) / rect.height) * 9 + 'deg');
+    card.style.setProperty('--ry', ((event.clientX - rect.left) / rect.width - 0.5) * 12 + 'deg');
+    card.classList.add('tilted');
+  }
+  halo.hidden = !!target.closest('input, .stage, a, button');
+  halo.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
+}, { passive: true });

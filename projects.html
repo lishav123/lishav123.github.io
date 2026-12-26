@@ -40,9 +40,110 @@
       <button data-filter="ai" aria-pressed="false">AI &amp; ML</button>
       <button data-filter="games" aria-pressed="false">Games</button>
       <button data-filter="tools" aria-pressed="false">Apps &amp; tools</button>
+      <input class="search" type="search" placeholder="Search projects or tools" aria-label="Search projects or tools">
       <span role="status"></span>
     </div>
+    <p id="empty" hidden>No matches. <button type="button">Clear search and filters</button></p>
     <div class="rows">
+      <article id="zombie" data-category="games">
+        <div class="thumb zombie" aria-hidden="true"><img src="assets/zombie.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Shoot a Zombie</h2>
+          <p>A target shooting game I built to practice game logic. Aim at moving targets, then check your score after each attempt.</p>
+          <small>Python · Pygame</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/Shoot-a-Zombie">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="expense" data-category="tools">
+        <div class="thumb expense" aria-hidden="true"><img src="assets/expense.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Expense Tracker</h2>
+          <p>Log purchases in a local JSON file, filter records by month or category, calculate totals, and export a CSV for a spreadsheet.</p>
+          <small>Python · argparse · pandas</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/BuildBackendSeries-Expense-Tracker">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="activity" data-category="tools">
+        <div class="thumb activity" aria-hidden="true"><img src="assets/activity.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>GitHub Activity</h2>
+          <p>Look up a developer’s recent public GitHub events from the terminal. The tool groups consecutive events by repository and action so you can skim a busy feed.</p>
+          <small>Python · HTTPX · Rich</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/BackendSeries-GitHub-User-Activity">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="manager" data-category="tools">
+        <div class="thumb manager" aria-hidden="true"><img src="assets/manager.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Manager</h2>
+          <p>A mobile dashboard for tracking study habits, expenses, and journal entries. It stores records on the device so you can use it offline.</p>
+          <small>React Native · Expo · AsyncStorage</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/Manager">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="manual" data-category="ai">
+        <div class="thumb manual" aria-hidden="true"><img src="assets/manual.svg" width="150" height="95" alt=""></div>
+        <div>
+          <h2>Car Manual Assistant</h2>
+          <p>What does a warning light mean, and what should the driver do next? I used retrieval-augmented generation to find passages in car manuals and pass them to a language model as context.</p>
+          <small>Course project · LangChain · Chroma · OpenAI API</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/1a3c8ee9-4f74-4552-8922-f753313a0485">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="marks" data-category="ai">
+        <div class="thumb marks" aria-hidden="true"><img src="assets/marks.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Student Marks Prediction</h2>
+          <p>I paired MinMaxScaler with Lasso regression to predict student marks. The pipeline achieved a root mean squared error of 8.87 in the competition.</p>
+          <small>Kaggle · Python · scikit-learn</small>
+        </div>
+        <div class="refs"><a href="https://www.kaggle.com/code/rishavtiwari/contest-1-predicting-student-marks">Kaggle <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="ocr" data-category="ai">
+        <div class="thumb ocr" aria-hidden="true"><img src="assets/ocr.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Insurance Document OCR</h2>
+          <p>I combined document images with categorical text inputs in a neural network to distinguish primary and secondary IDs across five types of insurance.</p>
+          <small>Course project · PyTorch · Computer vision</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/4f15dc66-1f71-457d-93ec-07d63c705375">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="reviews" data-category="ai">
+        <div class="thumb reviews" aria-hidden="true"><img src="assets/reviews.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Car Review Analysis</h2>
+          <p>I used language models to summarize and translate car reviews and classify their sentiment. The sentiment classifier reached 80% accuracy on the project data.</p>
+          <small>Course project · Hugging Face · DistilBERT · BART</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/da12fac3-d39e-431e-be46-e4645f65f8ef">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="crops" data-category="ai">
+        <div class="thumb crops" aria-hidden="true"><img src="assets/crops.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Crop Recommendation</h2>
+          <p>I used logistic regression to explore how well nitrogen, phosphorus, potassium, and pH measurements predict the best crop for a soil sample.</p>
+          <small>Course project · scikit-learn</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/966e190f-811f-4e03-bd54-5c909ea9424f">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="vision" data-category="ai">
+        <div class="thumb vision" aria-hidden="true"><img src="assets/vision.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Clothing &amp; Food Classification</h2>
+          <p>I trained a convolutional network to classify ten types of clothing with 86.6% accuracy. In a separate project I used a vision transformer to categorize food images.</p>
+          <small>Course projects · PyTorch · Hugging Face</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/b3e9d1c0-9ecc-4cbb-acd5-7c91e5ae69a0">Clothing <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a><a href="https://www.datacamp.com/datalab/w/3f3768fc-a927-4ac4-80bc-3f197970fd59">Food <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="malaria" data-category="ai">
+        <div class="thumb malaria" aria-hidden="true"><img src="assets/malaria.svg" width="600" height="380" alt=""></div>
+        <div>
+          <h2>Malaria Image Classification</h2>
+          <p>I helped design and document experiments comparing convolutional neural networks for image classification. The model reached 93.69% accuracy on the balanced project dataset.</p>
+          <small>Academic project · PyTorch</small>
+        </div>
+        <div class="refs"><a href="Aishwaray_Tiwary_Resume.pdf">View CV <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
       <article id="jetways" data-category="games">
         <div class="thumb jetways" aria-hidden="true"><img src="assets/jet.webp" width="150" height="95" alt=""></div>
         <div>
@@ -60,105 +161,6 @@
           <small>Python · OpenEnv · Reinforcement learning</small>
         </div>
         <div class="refs"><a href="https://github.com/lishav123/openenv-pii-redactor">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="manual" data-category="ai">
-        <div class="thumb manual" aria-hidden="true"><img src="assets/manual.svg" width="150" height="95" alt=""></div>
-        <div>
-          <h2>Car Manual Assistant</h2>
-          <p>What does a warning light mean, and what should the driver do next? I used retrieval-augmented generation to find passages in car manuals and pass them to a language model as context.</p>
-          <small>Course project · LangChain · Chroma · OpenAI API</small>
-        </div>
-        <div class="refs"><a href="https://www.datacamp.com/datalab/w/1a3c8ee9-4f74-4552-8922-f753313a0485">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="manager" data-category="tools">
-        <div class="thumb manager" aria-hidden="true"><svg><use href="assets/icons.svg#manager"/></svg></div>
-        <div>
-          <h2>Manager</h2>
-          <p>A mobile dashboard for tracking study habits, expenses, and journal entries. It stores records on the device so you can use it offline.</p>
-          <small>React Native · Expo · AsyncStorage</small>
-        </div>
-        <div class="refs"><a href="https://github.com/lishav123/Manager">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="marks" data-category="ai">
-        <div class="thumb marks" aria-hidden="true"><svg><use href="assets/icons.svg#marks"/></svg></div>
-        <div>
-          <h2>Student Marks Prediction</h2>
-          <p>I paired MinMaxScaler with Lasso regression to predict student marks. The pipeline achieved a root mean squared error of 8.87 in the competition.</p>
-          <small>Kaggle · Python · scikit-learn</small>
-        </div>
-        <div class="refs"><a href="https://www.kaggle.com/code/rishavtiwari/contest-1-predicting-student-marks">Kaggle <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="activity" data-category="tools">
-        <div class="thumb activity" aria-hidden="true"><svg><use href="assets/icons.svg#activity"/></svg></div>
-        <div>
-          <h2>GitHub Activity CLI</h2>
-          <p>Look up a developer’s recent public GitHub events from the terminal. The tool groups consecutive events by repository and action so you can skim a busy feed.</p>
-          <small>Python · HTTPX · Rich</small>
-        </div>
-        <div class="refs"><a href="https://github.com/lishav123/BackendSeries-GitHub-User-Activity">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="zombie" data-category="games">
-        <div class="thumb zombie" aria-hidden="true"><svg><use href="assets/icons.svg#zombie"/></svg></div>
-        <div>
-          <h2>Shoot a Zombie</h2>
-          <p>A target shooting game I built to practice game logic. Aim at moving targets, then check your score after each attempt.</p>
-          <small>Python · Pygame</small>
-        </div>
-        <div class="refs"><a href="https://github.com/lishav123/Shoot-a-Zombie">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="reviews" data-category="ai">
-        <div class="thumb reviews" aria-hidden="true"><svg><use href="assets/icons.svg#reviews"/></svg></div>
-        <div>
-          <h2>Car Review Analysis</h2>
-          <p>I used language models to summarize and translate car reviews and classify their sentiment. The sentiment classifier reached 80% accuracy on the project data.</p>
-          <small>Course project · Hugging Face · DistilBERT · BART</small>
-        </div>
-        <div class="refs"><a href="https://www.datacamp.com/datalab/w/da12fac3-d39e-431e-be46-e4645f65f8ef">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="ocr" data-category="ai">
-        <div class="thumb ocr" aria-hidden="true"><svg><use href="assets/icons.svg#ocr"/></svg></div>
-        <div>
-          <h2>Insurance Document OCR</h2>
-          <p>I combined document images with categorical text inputs in a neural network to distinguish primary and secondary IDs across five types of insurance.</p>
-          <small>Course project · PyTorch · Computer vision</small>
-        </div>
-        <div class="refs"><a href="https://www.datacamp.com/datalab/w/4f15dc66-1f71-457d-93ec-07d63c705375">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="expense" data-category="tools">
-        <div class="thumb expense" aria-hidden="true"><svg><use href="assets/icons.svg#expense"/></svg></div>
-        <div>
-          <h2>Expense Tracker</h2>
-          <p>Log purchases in a local JSON file, filter records by month or category, calculate totals, and export a CSV for a spreadsheet.</p>
-          <small>Python · argparse · pandas</small>
-        </div>
-        <div class="refs"><a href="https://github.com/lishav123/BuildBackendSeries-Expense-Tracker">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="vision" data-category="ai">
-        <div class="thumb vision" aria-hidden="true"><svg><use href="assets/icons.svg#vision"/></svg></div>
-        <div>
-          <h2>Clothing &amp; Food Classification</h2>
-          <p>I trained a convolutional network to classify ten types of clothing with 86.6% accuracy. In a separate project I used a vision transformer to categorize food images.</p>
-          <small>Course projects · PyTorch · Hugging Face</small>
-        </div>
-        <div class="refs"><a href="https://www.datacamp.com/datalab/w/b3e9d1c0-9ecc-4cbb-acd5-7c91e5ae69a0">Clothing <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a><a href="https://www.datacamp.com/datalab/w/3f3768fc-a927-4ac4-80bc-3f197970fd59">Food <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="crops" data-category="ai">
-        <div class="thumb crops" aria-hidden="true"><svg><use href="assets/icons.svg#crops"/></svg></div>
-        <div>
-          <h2>Crop Recommendation</h2>
-          <p>I used logistic regression to explore how well nitrogen, phosphorus, potassium, and pH measurements predict the best crop for a soil sample.</p>
-          <small>Course project · scikit-learn</small>
-        </div>
-        <div class="refs"><a href="https://www.datacamp.com/datalab/w/966e190f-811f-4e03-bd54-5c909ea9424f">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
-      </article>
-      <article id="malaria" data-category="ai">
-        <div class="thumb malaria" aria-hidden="true"><svg><use href="assets/icons.svg#malaria"/></svg></div>
-        <div>
-          <h2>Malaria Image Classification</h2>
-          <p>I helped design and document experiments comparing convolutional neural networks for image classification. The model reached 93.69% accuracy on the balanced project dataset.</p>
-          <small>Academic project · PyTorch</small>
-        </div>
-        <div class="refs"><a href="Aishwaray_Tiwary_Resume.pdf">View CV <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
       </article>
     </div>
     <a class="more" href="https://github.com/lishav123?tab=repositories">More on GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a>
