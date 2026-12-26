@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@fontsource/caveat": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "esbuild": "0.28.2"
+  },
+  "name": "aishwaray-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

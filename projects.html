@@ -1,68 +1,168 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Projects by Aishwaray Tiwary across AI/ML, software, web, and game development." />
-  <title>Projects | Aishwaray Tiwary</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects — Aishwaray Tiwary</title>
+  <meta name="description" content="Software developer and computer science student in Bhubaneswar, India. Explore my machine learning projects, Python tools and 3D games.">
+  <link rel="canonical" href="https://aishwaraytiwary.me/projects.html">
+  <meta property="og:title" content="Projects — Aishwaray Tiwary">
+  <meta property="og:description" content="Machine learning, Python tools and 3D games. Explore my work and download my CV.">
+  <meta property="og:image" content="https://aishwaraytiwary.me/assets/preview.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || 'light' } catch {}</script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Back to home">
-      <span class="brand-mark">A</span>
-      <span class="brand-text">Aish</span>
-    </a>
-    <nav class="nav open">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a href="index.html#top" class="logo" aria-label="Aishwaray Tiwary home"><svg aria-hidden="true"><use href="assets/icons.svg#logo"/></svg></a>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#top">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
-      <a href="index.html#contact">Contact</a>
-      <button class="theme-toggle" type="button" aria-label="Switch color theme">
-        <span class="theme-icon">☾</span>
-      </button>
     </nav>
+    <div class="actions">
+      <button type="button" class="theme icon-btn" aria-label="Switch to dark mode" hidden><svg aria-hidden="true"><use href="assets/icons.svg#moon"/></svg><svg aria-hidden="true"><use href="assets/icons.svg#sun"/></svg></button>
+      <a class="button solid" href="index.html#contact">Let’s talk <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a>
+      <button type="button" class="menu icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
+    </div>
   </header>
 
-  <main>
-    <section class="section-pad page-hero reveal">
-      <p class="eyebrow">Projects</p>
-      <h1>Project archive coming soon.</h1>
-      <p>
-        This page is intentionally kept light for now. Later it can become a full archive with categories like AI/ML, Web Apps, Game Dev, Data Science, and Experiments.
-      </p>
-      <a class="btn primary" href="index.html">Back to Portfolio</a>
-    </section>
-
-    <section class="section-pad">
-      <div class="project-grid">
-        <article class="project-card reveal">
-          <div class="project-topline"><span>AI/ML</span><small>Coming soon</small></div>
-          <h3>ML Projects</h3>
-          <p>Malaria detection, crop prediction, OCR models, vision classifiers, and other ML experiments will live here.</p>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-topline"><span>Software</span><small>Coming soon</small></div>
-          <h3>Web & API Projects</h3>
-          <p>React, Node.js, FastAPI, database-backed apps, and practical tools will be grouped here.</p>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-topline"><span>Games</span><small>Coming soon</small></div>
-          <h3>Game Dev Experiments</h3>
-          <p>Unity, Pygame, mechanics, prototypes, and AI-powered game ideas will be added here.</p>
-        </article>
-      </div>
-    </section>
+  <main id="main" class="wrap archive">
+    <h1>Projects<span>.</span></h1>
+    <div class="filters" role="group" aria-label="Filter projects" hidden>
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+      <button data-filter="games" aria-pressed="false">Games</button>
+      <button data-filter="tools" aria-pressed="false">Apps &amp; tools</button>
+      <span role="status"></span>
+    </div>
+    <div class="rows">
+      <article id="jetways" data-category="games">
+        <div class="thumb jetways" aria-hidden="true"><img src="assets/jet.webp" width="150" height="95" alt=""></div>
+        <div>
+          <h2>Jetways</h2>
+          <p>A five-minute, 10v10 flight game for desktop and mobile. Choose one of three jets, fly with AI teammates, or open the studio to export a model as an OBJ file.</p>
+          <small>Three.js · Vite · JavaScript</small>
+        </div>
+        <div class="refs"><a href="https://aishwaraytiwary.me/Jetways/">Play game <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a><a href="https://github.com/lishav123/Jetways">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="redactor" data-category="ai">
+        <div class="thumb redactor" aria-hidden="true"><img src="assets/redact.svg" width="150" height="95" alt=""></div>
+        <div>
+          <h2>PII Redactor</h2>
+          <p>I built a test environment for agents that redact personal information. It generates examples at three difficulty levels and scores how closely each response matches the intended redactions.</p>
+          <small>Python · OpenEnv · Reinforcement learning</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/openenv-pii-redactor">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="manual" data-category="ai">
+        <div class="thumb manual" aria-hidden="true"><img src="assets/manual.svg" width="150" height="95" alt=""></div>
+        <div>
+          <h2>Car Manual Assistant</h2>
+          <p>What does a warning light mean, and what should the driver do next? I used retrieval-augmented generation to find passages in car manuals and pass them to a language model as context.</p>
+          <small>Course project · LangChain · Chroma · OpenAI API</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/1a3c8ee9-4f74-4552-8922-f753313a0485">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="manager" data-category="tools">
+        <div class="thumb manager" aria-hidden="true"><svg><use href="assets/icons.svg#manager"/></svg></div>
+        <div>
+          <h2>Manager</h2>
+          <p>A mobile dashboard for tracking study habits, expenses, and journal entries. It stores records on the device so you can use it offline.</p>
+          <small>React Native · Expo · AsyncStorage</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/Manager">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="marks" data-category="ai">
+        <div class="thumb marks" aria-hidden="true"><svg><use href="assets/icons.svg#marks"/></svg></div>
+        <div>
+          <h2>Student Marks Prediction</h2>
+          <p>I paired MinMaxScaler with Lasso regression to predict student marks. The pipeline achieved a root mean squared error of 8.87 in the competition.</p>
+          <small>Kaggle · Python · scikit-learn</small>
+        </div>
+        <div class="refs"><a href="https://www.kaggle.com/code/rishavtiwari/contest-1-predicting-student-marks">Kaggle <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="activity" data-category="tools">
+        <div class="thumb activity" aria-hidden="true"><svg><use href="assets/icons.svg#activity"/></svg></div>
+        <div>
+          <h2>GitHub Activity CLI</h2>
+          <p>Look up a developer’s recent public GitHub events from the terminal. The tool groups consecutive events by repository and action so you can skim a busy feed.</p>
+          <small>Python · HTTPX · Rich</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/BackendSeries-GitHub-User-Activity">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="zombie" data-category="games">
+        <div class="thumb zombie" aria-hidden="true"><svg><use href="assets/icons.svg#zombie"/></svg></div>
+        <div>
+          <h2>Shoot a Zombie</h2>
+          <p>A target shooting game I built to practice game logic. Aim at moving targets, then check your score after each attempt.</p>
+          <small>Python · Pygame</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/Shoot-a-Zombie">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="reviews" data-category="ai">
+        <div class="thumb reviews" aria-hidden="true"><svg><use href="assets/icons.svg#reviews"/></svg></div>
+        <div>
+          <h2>Car Review Analysis</h2>
+          <p>I used language models to summarize and translate car reviews and classify their sentiment. The sentiment classifier reached 80% accuracy on the project data.</p>
+          <small>Course project · Hugging Face · DistilBERT · BART</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/da12fac3-d39e-431e-be46-e4645f65f8ef">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="ocr" data-category="ai">
+        <div class="thumb ocr" aria-hidden="true"><svg><use href="assets/icons.svg#ocr"/></svg></div>
+        <div>
+          <h2>Insurance Document OCR</h2>
+          <p>I combined document images with categorical text inputs in a neural network to distinguish primary and secondary IDs across five types of insurance.</p>
+          <small>Course project · PyTorch · Computer vision</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/4f15dc66-1f71-457d-93ec-07d63c705375">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="expense" data-category="tools">
+        <div class="thumb expense" aria-hidden="true"><svg><use href="assets/icons.svg#expense"/></svg></div>
+        <div>
+          <h2>Expense Tracker</h2>
+          <p>Log purchases in a local JSON file, filter records by month or category, calculate totals, and export a CSV for a spreadsheet.</p>
+          <small>Python · argparse · pandas</small>
+        </div>
+        <div class="refs"><a href="https://github.com/lishav123/BuildBackendSeries-Expense-Tracker">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="vision" data-category="ai">
+        <div class="thumb vision" aria-hidden="true"><svg><use href="assets/icons.svg#vision"/></svg></div>
+        <div>
+          <h2>Clothing &amp; Food Classification</h2>
+          <p>I trained a convolutional network to classify ten types of clothing with 86.6% accuracy. In a separate project I used a vision transformer to categorize food images.</p>
+          <small>Course projects · PyTorch · Hugging Face</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/b3e9d1c0-9ecc-4cbb-acd5-7c91e5ae69a0">Clothing <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a><a href="https://www.datacamp.com/datalab/w/3f3768fc-a927-4ac4-80bc-3f197970fd59">Food <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="crops" data-category="ai">
+        <div class="thumb crops" aria-hidden="true"><svg><use href="assets/icons.svg#crops"/></svg></div>
+        <div>
+          <h2>Crop Recommendation</h2>
+          <p>I used logistic regression to explore how well nitrogen, phosphorus, potassium, and pH measurements predict the best crop for a soil sample.</p>
+          <small>Course project · scikit-learn</small>
+        </div>
+        <div class="refs"><a href="https://www.datacamp.com/datalab/w/966e190f-811f-4e03-bd54-5c909ea9424f">DataLab <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+      <article id="malaria" data-category="ai">
+        <div class="thumb malaria" aria-hidden="true"><svg><use href="assets/icons.svg#malaria"/></svg></div>
+        <div>
+          <h2>Malaria Image Classification</h2>
+          <p>I helped design and document experiments comparing convolutional neural networks for image classification. The model reached 93.69% accuracy on the balanced project dataset.</p>
+          <small>Academic project · PyTorch</small>
+        </div>
+        <div class="refs"><a href="Aishwaray_Tiwary_Resume.pdf">View CV <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+      </article>
+    </div>
+    <a class="more" href="https://github.com/lishav123?tab=repositories">More on GitHub <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a>
   </main>
-
-  <footer class="footer">
-    <p>© <span id="year"></span> Aishwaray “Aish” Tiwary.</p>
-    <a href="index.html">Home ↑</a>
-  </footer>
-
-  <script src="script.js"></script>
+  <footer class="wrap"><span>© <span class="year"></span> Aishwaray Tiwary</span><a href="#top">Back to top <svg aria-hidden="true"><use href="assets/icons.svg#down"/></svg></a></footer>
 </body>
 </html>

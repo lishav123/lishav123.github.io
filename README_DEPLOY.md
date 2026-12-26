@@ -1,23 +1,9 @@
-# Aishwaray Tiwary Portfolio
+# Publishing the portfolio
 
-## Files included
-- `index.html` — main portfolio page
-- `projects.html` — placeholder project archive page
-- `styles.css` — responsive design, light/dark mode, animations, 3D-style hero art
-- `script.js` — menu, theme toggle, text effect, reveal animations
-- `Aishwaray_Tiwary_Resume.pdf` — temporary downloadable resume
-- `CNAME` — custom domain file for `aishwaraytiwary.me`
+The site uses the root of the `main` branch. Keep `CNAME` set to `aishwaraytiwary.me`. The empty `.nojekyll` file lets GitHub Pages serve the checked-in static files directly.
 
-## Deploy on GitHub Pages
-1. Open your GitHub Pages repository.
-2. Upload all files in this folder to the root of the repository.
-3. Commit changes.
-4. Go to Settings → Pages.
-5. Confirm Branch is `main` and folder is `/root`.
-6. Wait for Pages build to finish.
-7. Enable Enforce HTTPS once available.
+1. When changing the robot or font dependencies, run `npm ci` and `npm run build`. Commit the generated files in `assets/` alongside the source. The poster and link preview images are separate renders.
+2. Test both pages with a local HTTP server. Check the navigation, theme, project filters, résumé download and robot controls. Replace `Aishwaray_Tiwary_Resume.pdf` in place to keep existing links working.
+3. After pushing to `main`, check the Pages deployment under Actions. Verify the [homepage](https://aishwaraytiwary.me/) and [archive](https://aishwaraytiwary.me/projects.html) over HTTPS.
 
-## Update later
-- Replace `Aishwaray_Tiwary_Resume.pdf` when your final resume is ready.
-- Add project cards to `projects.html`.
-- Add your Kaggle link in the contact section when available.
+If Pages settings need to be restored, select **Deploy from a branch**, **main**, and **/ (root)** under **Settings → Pages**.
