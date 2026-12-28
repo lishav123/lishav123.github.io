@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#121d23" />
+    <meta
+      name="description"
+      content="Drive your own auto-rickshaw through a miniature Bhopal, from the lakefront to the galis of Chowk Bazaar."
+    />
+    <title>MP04: Bhopal Auto Wala</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="game" aria-label="3D view of Bhopal"></canvas>
+    <div id="hud"></div>
+    <div id="loading">
+      <strong>MP<span>04</span></strong>
+      <div>BHOPAL AUTO WALA</div>
+      <i></i>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "mp04-bhopal-auto-wala",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "start": "python3 -m http.server 3000"
+  }
+}
