@@ -82,3 +82,23 @@ const strike = traffic.z
 run(traffic, new Set(['KeyS']), 0.9)
 assert.ok(traffic.z > strike + 1)
 console.log('Parked vehicle impact and reversing clear passed.')
+
+const { walk } = await import('../src/walk.js')
+const { dist } = await import('../src/roads.js')
+function walker(s, off, sign) {
+  return { p: roadBy('AB').at(s, off), off, normalOff: off, sign, phase: 0, pace: 0, scale: 1 }
+}
+for (const wet of [false, true]) {
+  const a = walker(68, -7.042, 1),
+    b = walker(79.5, -7.24, -1)
+  a.neighbours = [b]
+  b.neighbours = [a]
+  let closest = Infinity
+  for (let i = 0; i < 60 * 7; i++) {
+    walk(a, 1 / 60, wet)
+    walk(b, 1 / 60, wet)
+    closest = Math.min(closest, dist(a.p, b.p))
+  }
+  assert.ok(a.p.s > b.p.s && closest > 0.8)
+  console.log(wet ? 'Monsoon' : 'Dry', 'pedestrian passing clearance in m', closest)
+}

@@ -45,7 +45,7 @@ The game uses a simplified three-wheel model with assisted steering. Moving traf
 ## Implementation and checks
 
 - `src/roads.js` defines the routes, hills and points of interest. `src/sim.js` handles passengers, payments, service and time. `src/dynamics.js` calculates steering, gears, grip, wheel travel and body motion.
-- `src/auto.js`, `src/cockpit.js` and `src/vehicles.js` build vehicles and instruments. `src/characters.js` and `src/people.js` animate the people and traffic. Geometry and textures are shared between repeated characters.
+- `src/auto.js`, `src/cockpit.js` and `src/vehicles.js` build vehicles and instruments. `src/characters.js`, `src/walk.js` and `src/people.js` animate the people and traffic. Geometry and textures are shared between repeated characters.
 - `src/city.js`, `src/art.js`, `src/shape.js`, `src/materials.js`, `src/monsoon.js` and `src/sky.js` provide the city, surfaces, lighting and weather. Five local WebP textures in `assets/textures/` were created with OpenAI image generation for this game. They supply the canopy, painted metal, road, plaster, fabrics, faces, storefronts and distant lakeshore. Text, instruments and signs are drawn in code.
 - `src/audio.js` mixes synthesized Web Audio effects with an original lakeside ambience generated using Sound, edited with short fades and encoded to MP3. Engine and road sounds follow simulated RPM and tyre slip. `src/hud.js` provides maps, buttons and instruments.
 - Run `npm test` with Node 24 to check fares, modes, service, road connectivity, resets, braking, hill travel, vehicle load, suspension and parked vehicle collisions. No package installation is needed. Node is optional for play.

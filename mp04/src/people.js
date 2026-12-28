@@ -1,3 +1,4 @@
+import { walk } from './walk.js'
 import { pedestrian, animateHuman } from './characters.js'
 import {
   pick,
@@ -56,6 +57,9 @@ export function population(scene, world, obstacles) {
       if (stops.some((s) => dist(a, s) < 3) || (r.id === 'AB' && a.s > 54 && a.s < 96)) continue
       human(a, pick(['walker', 'student', 'office', 'walker']))
     }
+  }
+  for (const n of npcs) {
+    n.neighbours = npcs.filter((other) => other !== n && n.p.road === other.p.road && n.off * other.off > 0)
   }
   const fleet = [],
     models = [
@@ -134,13 +138,8 @@ export function population(scene, world, obstacles) {
       let p = n.p,
         walker = kind !== 'hail' && kind !== 'vendor'
       if (walker) {
-        const r = p.road
-        const speed = (wet ? 1.89 : 1.15) + 0.18 * Math.sin(n.phase)
-        const s = p.s + dt * speed * n.sign
-        n.pace += (dt * speed * (wet ? 4.47 : 5.08)) / n.scale
-        if (s > r.length - 9 || s < 9) n.sign *= -1
-        n.off = lerp(n.off, wet ? Math.sign(p.off) * (r.w / 2 + 2.83) : n.normalOff, clamp(dt * 2))
-        p = n.p = r.at(clamp(s, 9, r.length - 9), n.off)
+        walk(n, dt, wet)
+        p = n.p
       }
       const distance = dist(p, player)
       const visible =
