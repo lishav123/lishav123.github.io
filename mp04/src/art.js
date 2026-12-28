@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js'
-import { TAU, random } from './roads.js'
+import { random } from './roads.js'
 export const white = 0xffffff
 export const solid = new T.MeshLambertMaterial({ vertexColors: true })
 export const shiny = new T.MeshPhongMaterial({ vertexColors: true, shininess: 36, specular: 0x434448 })

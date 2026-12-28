@@ -1,5 +1,4 @@
-import * as T from 'three'
-import { group, box, ball, cyl, rod, bake, shadow, solid, shiny, dark, bright } from './art.js'
+import { pedestrian, animateHuman } from './characters.js'
 import {
   pick,
   random,
@@ -11,96 +10,50 @@ import {
   roadBy,
   turn,
   stops,
-  services,
   old,
   hill,
   office,
-  islands,
 } from './roads.js'
 import { makeAuto, makeBike, makeCar } from './vehicles.js'
-function person(kind, index) {
-  const root = group(),
-    body = group(root),
-    lady = index % 3 === 0,
-    bag = kind === 'student' || kind === 'office'
-  const skin = pick([0x9b5332, 0xc28258, 0x995934, 0xa96237, 0x703f2d])
-  const color =
-    kind === 'student'
-      ? 0xe3eff3
-      : kind === 'office'
-        ? 0xc8d9eb
-        : pick([0x0a8d90, 0xf09021, 0xc63832, 0x377aba, 0xfce9cb, 0x602a73, 0xeb4b72])
-  const pants = kind === 'student' ? 0x243961 : pick([0x2d2824, 0x283452, 0x5d4339])
-  const hair = 0x221818
-  shadow(body, 0, 0, 1.03, 0.891, 0.033)
-  cyl(body, 0, 1.116, 0, 0.182, 0.535, color, solid, 8, 1.18).scale.z = 0.135
-  cyl(body, 0, 1.436, 0, 0.073, 0.19, skin)
-  ball(body, 0, 1.577, 0, 0.136, 0.178, 0.14, skin)
-  ball(body, 0, 1.669, -0.012, 0.148, 0.119, 0.148, hair)
-  ball(body, 0, 1.635, 0.13, 0.031, 0.046, 0.032, skin)
-  for (let s of [-1, 1]) {
-    ball(body, s * 0.049, 1.605, 0.126, 0.013, 0.01, 0.009, dark)
-    ball(body, s * 0.131, 1.569, 0, 0.021, 0.039, 0.022, skin)
-  }
-  if (lady) {
-    ball(body, 0, 1.551, -0.117, 0.108, 0.117, 0.113, hair)
-    cyl(body, 0, 0.733, 0, 0.243, 0.559, color, solid, 9, 0.723)
-    rod(body, [-0.175, 1.372, 0.118], [0.165, 0.906, 0.146], 0.071, 0xffb929)
-  } else if (kind === 'vendor') {
-    box(body, 0, 0.963, 0.143, 0.316, 0.523, 0.04, 0xe8d3ac)
-    cyl(body, 0, 1.761, 0, 0.165, 0.085, 0xe8decd)
-  } else if (bag) {
-    box(body, 0, 1.134, -0.158, 0.348, 0.456, 0.217, pants)
-    for (let s of [-1, 1]) box(body, s * 0.136, 1.224, 0, 0.043, 0.344, 0.32, pants)
-  }
-  bake(body)
-  const arms = [],
-    legs = []
-  for (let s of [-1, 1]) {
-    const leg = group(root, s * 0.096, 0.887, 0)
-    cyl(leg, 0, -0.386, 0, 0.078, 0.8, pants, solid, 7, 1.1)
-    box(leg, 0, -0.811, 0.044, 0.159, 0.124, 0.271, 0x252124)
-    legs.push(bake(leg))
-    const arm = group(root, s * 0.211, 1.326, 0)
-    cyl(arm, 0, -0.135, 0, 0.071, 0.271, color, solid, 7, 1.15)
-    rod(arm, [0, -0.239, 0], [0, -0.532, 0.059], 0.054, skin)
-    ball(arm, 0, -0.555, 0.061, 0.055, 0.087, 0.063, skin)
-    arms.push(bake(arm))
-  }
-  return { root, arms, legs, body }
-}
-export function population(scene, world) {
+export function population(scene, world, obstacles) {
   const npcs = []
-  let templates = {}
-  function human(p, kind) {
-    const id = kind + ':' + (npcs.length % 6)
-    if (!templates[id]) templates[id] = person(kind, npcs.length)
-    const root = templates[id].root.clone()
-    root.scale.setScalar(0.91 + random() * 0.15)
-    scene.add(root)
-    const [body, l1, a1, l2, a2] = root.children
+  function human(p, kind, style = npcs.length) {
     npcs.push({
       p,
       kind,
-      root,
-      body,
-      legs: [l1, l2],
-      arms: [a1, a2],
+      style,
+      rig: null,
+      rich: false,
+      scale: (style % 2 ? 0.936 : 0.984) + random() * 0.047,
       phase: random() * TAU,
+      pace: random() * TAU,
       sign: random() > 0.5 ? -1 : 1,
       off: p.off,
       normalOff: p.off,
-      start: p.s,
     })
   }
   stops.forEach((p) => human(p, 'hail'))
   for (const a of world.actors) human(a, 'vendor')
   for (const r of roads) {
-    const count = r.id === 'AB' ? 19 : r.area === old ? 10 : r.area === hill ? 3 : 6
+    if (r.id === 'AB') {
+      for (const [s, off, kind, style, dir] of [
+        [65.2, -7.917, 'walker', 3, -1],
+        [68, -7.042, 'office', 0, 1],
+        [79.5, -7.24, 'walker', 2, -1],
+        [88, -7.15, 'walker', 5, 1],
+        [92, -8, 'student', 4, -1],
+        [80.1, 7.4, 'walker', 1, -1],
+        [76, 8.18, 'office', 6, -1],
+      ]) {
+        human(r.at(s, off), kind, style)
+        npcs.at(-1).sign = dir
+      }
+    }
+    const count = r.id === 'AB' ? 13 : r.area === old ? 10 : r.area === hill ? 3 : 6
     for (let i = 0; i < count; i++) {
       const side = random() < 0.5 ? 1 : -1
       const a = r.at(10 + random() * (r.length - 20), side * (r.w / 2 + 0.79 + random() * 1.58))
-      if (stops.some((s) => dist(a, s) < 3)) continue
+      if (stops.some((s) => dist(a, s) < 3) || (r.id === 'AB' && a.s > 54 && a.s < 96)) continue
       human(a, pick(['walker', 'student', 'office', 'walker']))
     }
   }
@@ -152,47 +105,71 @@ export function population(scene, world) {
     ['AB', 138, 1, 4],
   ]
   for (const r of roads.slice(1)) if (r.w >= 8) parked.push([r.id, r.length * 0.67, 1, pick([1, 3, 5, 6])])
+  const empty = {
+    1: makeBike(0xeb3c27, true),
+    3: makeBike(0x415182, true),
+    5: makeBike(0x161923, true),
+    6: makeAuto(false, true),
+  }
   for (const [id, s, side, type] of parked) {
     const r = roadBy(id),
       a = r.at(s, side * (r.w / 2 - 0.668)),
-      root = models[type].clone()
-    root.position.set(a.x, a.y + 0.069, a.z)
+      root = (empty[type] ?? models[type]).clone()
+    root.position.set(a.x, a.y + 0.021, a.z)
     root.rotation.y = a.yaw + Math.PI + (type === 6 ? 0 : 0.265)
+    const bike = type % 2 === 1 && type !== 7
+    const radius = bike ? 0.288 : type === 6 ? 0.735 : 0.874
+    const half = bike ? 0.584 : type === 6 ? 0.658 : 1.064
+    const sn = Math.sin(root.rotation.y),
+      cs = Math.cos(root.rotation.y)
+    obstacles.push({ x: a.x, z: a.z, sn, cs, radius, half })
+    root.rotation.order = 'YXZ'
+    root.rotation.x = Math.atan((r.at(s - 0.67, a.off).y - a.y) / 0.67)
     scene.add(root)
   }
   let wait = 0
   return function move(dt, tm, player, wet) {
     for (const n of npcs) {
-      const { root, kind, arms, legs } = n
+      const { kind } = n
       let p = n.p,
         walker = kind !== 'hail' && kind !== 'vendor'
       if (walker) {
         const r = p.road
-        const s = p.s + dt * (wet ? 1.94 : 0.85) * n.sign
+        const speed = (wet ? 1.89 : 1.15) + 0.18 * Math.sin(n.phase)
+        const s = p.s + dt * speed * n.sign
+        n.pace += (dt * speed * (wet ? 4.47 : 5.08)) / n.scale
         if (s > r.length - 9 || s < 9) n.sign *= -1
         n.off = lerp(n.off, wet ? Math.sign(p.off) * (r.w / 2 + 2.83) : n.normalOff, clamp(dt * 2))
         p = n.p = r.at(clamp(s, 9, r.length - 9), n.off)
       }
-      root.visible =
-        dist(p, player) < 77 &&
+      const distance = dist(p, player)
+      const visible =
+        distance < 55 &&
         !(
           kind === 'hail' &&
           (player.mode || p === player.origin || p === player.destination || p.cooldown > tm)
         )
-      if (!root.visible) continue
+      if (!visible) {
+        if (n.rig) {
+          scene.remove(n.rig.root)
+          n.rig = null
+        }
+        continue
+      }
+      const rich = distance < (n.rich ? 22 : 18)
+      if (!n.rig || rich !== n.rich) {
+        if (n.rig) scene.remove(n.rig.root)
+        n.rig = pedestrian(kind, n.style, rich)
+        n.rich = rich
+        n.rig.root.scale.setScalar(n.scale)
+        scene.add(n.rig.root)
+      }
+      const { root } = n.rig
       let facing = p.yaw + (walker ? (n.sign === 1 ? Math.PI : 0) : ((p.off > 0 ? -1 : 1) * Math.PI) / 2)
       if (kind === 'hail' && dist(p, player) < 33) facing = Math.atan2(player.x - p.x, player.z - p.z)
-      const step = walker ? Math.sin(tm * (wet ? 10 : 5.2) + n.phase) * 0.461 : 0
-      root.position.set(p.x, p.y + 0.165 + Math.abs(step) * 0.087, p.z)
+      root.position.set(p.x, p.y + 0.165, p.z)
       root.rotation.y = facing
-      legs[0].rotation.x = step
-      legs[1].rotation.x = -step
-      arms[0].rotation.x = -step - 0.12
-      arms[1].rotation.x = step - 0.12
-      arms[0].rotation.z = -0.134
-      arms[1].rotation.z = 0.121
-      if (kind === 'hail') arms[1].rotation.z = 2.624 + Math.sin(tm * 5 + n.phase) * 0.375
-      if (kind === 'vendor') arms[0].rotation.x = -0.85 + Math.sin(tm * 2.2 + n.phase) * 0.402
+      animateHuman(n.rig, kind, n.phase, walker, n.pace, tm, wet)
     }
     wait = Math.max(0, wait - dt)
     for (const car of fleet) {
@@ -241,7 +218,7 @@ export function population(scene, world) {
         car.s = next.sign === 1 ? 0 : car.road.length
         if (sign !== next.sign && car.p) car.p.yaw += Math.PI
       }
-      const target = car.road.at(car.s, offset)
+      const target = car.road.at(car.s, -car.sign * car.road.w * car.lane * 0.5)
       const a = { ...target }
       if (car.p && dt > 0) {
         const smooth = clamp(dt * 11)

@@ -1,4 +1,3 @@
-import { clamp, lerp } from './roads.js'
 // Continuous engine harmonics and a filtered exhaust pulse train follow crank speed.
 export function audioSystem() {
   let ctx,
@@ -142,11 +141,11 @@ export function audioSystem() {
     if (!ctx) return
     const vel = Math.abs(p.speed),
       wet = p.weather === 2
-    const rpm = 13 + vel * 3.8 - Math.floor(vel / 5) * 10 + (p.throttle ? 4 : 0) + Math.sin(tm * 9) * 0.63
+    const rpm = p.motion.rpm / 87 + Math.sin(tm * 9) * 0.63
     engine.forEach((o, i) => o.frequency.setTargetAtTime(rpm * [2, 4, 1, 1][i], ctx.currentTime, 0.075))
     volume(motor, 0.108 + 0.066 * (p.throttle ? 1 : 0) + vel * 0.003)
     volume(wind, 0.0037 * vel + (p.weather === 3 ? 0.157 : 0.021))
-    volume(road, vel * 0.0054 + (p.brake && vel > 5 ? 0.172 : 0))
+    volume(road, vel * 0.0054 + p.motion.skid * 0.138 + (p.brake && vel > 5 ? 0.072 : 0))
     volume(street, ambient ? (p.road.area === 'Chowk Bazaar' ? 0.94 : 0.67) : 0)
     volume(rain, wet ? 0.207 : 0)
     if (p.signal && tm > nextTick) {

@@ -1,3 +1,4 @@
+import { surfaces } from './materials.js'
 import * as T from 'three'
 import {
   group,
@@ -22,20 +23,15 @@ import {
 } from './art.js'
 import {
   roads,
-  clamp,
   dist,
   TAU,
   pick,
   random,
-  lake,
   hill,
   old,
   office,
-  market,
-  arera,
   allStops,
   services,
-  stops,
   bumps,
   elevation,
   nearest,
@@ -102,65 +98,6 @@ function sign(o, i, x, y, z, w, h, r = 0) {
     156 / 1024,
   ]
 }
-function facade() {
-  return texture(
-    canvas(2048, 1024, (c) => {
-      for (let i = 0; i < 8; i++) {
-        c.save()
-        c.translate((i % 4) * 512, Math.floor(i / 4) * 512)
-        const shut = i === 2 || i === 6
-        c.fillStyle = shut ? '#767973' : '#261e1c'
-        c.fillRect(0, 0, 512, 512)
-        if (shut) {
-          for (let y = 0; y < 512; y += 11) {
-            c.fillStyle = '#1c202585'
-            c.fillRect(0, y, 512, 4)
-            c.fillStyle = '#ead4bc76'
-            c.fillRect(0, y + 5, 512, 2)
-          }
-        } else {
-          for (let x of [12, 326]) {
-            c.fillStyle = '#423128'
-            c.fillRect(x, 5, 174, 490)
-            for (let y = 36; y < 476; y += 75) {
-              for (let j = 0; j < 9; j++) {
-                c.fillStyle = pick([
-                  '#b94123',
-                  '#fbb845',
-                  '#8a2319',
-                  '#e8b67c',
-                  '#057882',
-                  '#f1eee4',
-                  '#89a45a',
-                ])
-                c.fillRect(x + j * 18, y + random() * 23, 15, 54)
-                c.fillStyle = '#fdf3e693'
-                c.fillRect(x + j * 18, y + 21, 15, 12)
-              }
-              c.fillStyle = '#211919'
-              c.fillRect(x, y + 57, 174, 14)
-            }
-          }
-          c.fillStyle = '#ac8752'
-          c.fillRect(240, 42, 9, 430)
-          c.fillStyle = '#fff4c1'
-          c.fillRect(80, 24, 351, 8)
-          if (i % 2) {
-            c.fillStyle = '#327d895c'
-            c.fillRect(0, 0, 512, 512)
-          }
-        }
-        const g = c.createLinearGradient(0, 0, 0, 512)
-        g.addColorStop(0, '#140e17c4')
-        g.addColorStop(0.45, '#160c1c33')
-        g.addColorStop(1, '#120d13d9')
-        c.fillStyle = g
-        c.fillRect(0, 0, 512, 512)
-        c.restore()
-      }
-    }),
-  )
-}
 function shop(o, w, area, idx, far = false) {
   const high = area === office,
     classic = area === old
@@ -173,9 +110,9 @@ function shop(o, w, area, idx, far = false) {
   const wall = pick([0xf9dbac, 0xf7bd87, 0xe4c18e, 0xf1dfc5, 0xdb956f, 0x8fbcba, 0xd49481, 0xd4c9aa])
   const trim = pick([0xffecd0, 0xbda070, 0xc09e8d, 0xead7c9])
   const color = pick([0x175e66, 0xa3271b, 0xd95d18, 0xc38f17, 0x1a436d, 0x88202f])
-  box(o, 0, h / 2 - 0.7, -4.65, w - 0.12, h + 1.4, 9.3, wall)
+  box(o, 0, h / 2 - 0.7, -4.65, w - 0.12, h + 1.4, 9.3, wall, surfaces.plaster)
   box(o, 0, h, -4.69, w + 0.21, 0.26, 9.84, trim)
-  box(o, 0.7, h + 0.2, -3.1, w * 0.49, 0.55, 4, wall)
+  box(o, 0.7, h + 0.2, -3.1, w * 0.49, 0.55, 4, wall, surfaces.plaster)
   if (random() < 0.45) cyl(o, -1, h + 1, -3, 0.81, 1.6, dark)
   for (let f = 0; f < floors; f++) {
     const y = 5.33 + f * 2.92
@@ -198,9 +135,17 @@ function shop(o, w, area, idx, far = false) {
     }
   }
   box(o, 0, 1.32, 0.046, w - 0.57, 2.62, 0.23, 0x493930)
-  const n = Math.floor(random() * 8)
+  const n = [2, 2, 3, 3, 0, 1, 3, 2, 3, 2, 2, 3, 1, 3][idx] ?? 0
   const p = panel(o, 0, 1.32, 0.17, w - 0.73, 2.6, facadeMat)
-  p.userData.region = [(n % 4) / 4 + 0.001, 1 - (1 + Math.floor(n / 4)) * 0.5 + 0.001, 0.248, 0.498]
+  p.userData.region = [0.005, 1 - (1 + n) * 0.25 + 0.004, 0.99, 0.242]
+  for (const side of [-1, 1]) {
+    box(o, side * (w / 2 - 0.33), 1.375, 0.231, 0.196, 2.76, 0.389, trim)
+    box(o, side * (w / 2 - 0.33), 0.312, 0.352, 0.267, 0.64, 0.348, 0x6e6257)
+    rod(o, [side * 3.35, 1.918, 0.146], [side * 3.35, 2.297, 1.482], 0.021, 0x524436)
+  }
+  for (let x of [-2.7, 2.7]) {
+    box(o, x, 2.566, 0.379, 0.882, 0.043, 0.156, 0xffecbc, bright)
+  }
   box(o, 0, 3.318, 0.204, w - 0.21, 1.255, 0.335, dark)
   sign(o, idx, 0, 3.318, 0.379, w - 0.338, 1.175)
   if (!high || random() < 0.4) {
@@ -254,18 +199,37 @@ function cart(o, index) {
 function mosque(root, x, z, scale) {
   const o = group(root, x, 0, z)
   o.scale.setScalar(scale)
-  const pink = 0xdb795f,
+  const pink = 0xca6351,
     sand = 0xfce5bf,
     stone = 0x9e473e,
     marble = 0xfff4d9
   function crown(x, y, r, z) {
     cyl(o, x, y, z, r * 0.88, 1.5 * r, sand, solid, 20)
     ball(o, x, y + r * 0.84, z, r, 1.1 * r, r, marble, solid, 28)
+    for (let k = 0; k < 22; k++) {
+      const a = (k * TAU) / 22
+      rod(
+        o,
+        [x + r * 0.98 * Math.sin(a), y + r * 0.91, z + r * 0.98 * Math.cos(a)],
+        [x + r * 0.596 * Math.sin(a), y + r * 1.71, z + r * 0.596 * Math.cos(a)],
+        r * 0.049,
+        0xd9b892,
+      )
+    }
+    cyl(o, x, y + 0.59 * r, z, 1.015 * r, 0.057 * r, 0xb98554, solid, 24)
     cyl(o, x, y + r * 1.77, z, r * 0.569, r * 0.79, marble, solid, 20, 0.023)
     cyl(o, x, y + r * 2.213, z, r * 0.053, r * 0.786, 0x9a6417, solid, 10, 0.22)
     ball(o, x, y + r * 2.204, z, r * 0.102, r * 0.105, r * 0.102, 0xd7992b)
   }
-  box(o, 0, 6, 0, 49, 12, 18, pink)
+  box(o, 0, 6, 0, 49, 12, 18, 0xfaa696, surfaces.plaster)
+  for (let k = -5; k <= 5; k++) {
+    const u = k * 4.3
+    for (let s of [-1, 1]) {
+      cyl(o, u + s * 1.89, 5.71, 9.56, 0.141, 11.4, sand, solid, 8)
+      cyl(o, u + s * 1.89, 1.405, 9.56, 0.203, 2.81, stone, solid, 8)
+    }
+    for (let y of [1.67, 6.994, 9.08]) box(o, u, y, 9.577, 2.682, 0.115, 0.132, 0xb5735a)
+  }
   for (let i = -5; i <= 5; i++) {
     const x = i * 4.3
     box(o, x, 5, 9.1, 3.46, 8.3, 0.5, stone)
@@ -369,8 +333,8 @@ function tree(o, palm = false, scale = 1) {
         0,
         0.212 - j * 0.003,
         0.42,
-        j % 2 ? 0x775138 : 0x886143,
-        solid,
+        j % 2 ? 0x936857 : 0x805d44,
+        surfaces.plaster,
         7,
         0.859,
       )
@@ -382,7 +346,7 @@ function tree(o, palm = false, scale = 1) {
       p.castShadow = true
     }
   } else {
-    cyl(o, 0, 1.963, 0, 0.237, 3.92, 0x583e2e, solid, 7, 0.66)
+    cyl(o, 0, 1.963, 0, 0.237, 3.92, 0x583e2e, surfaces.plaster, 7, 0.66)
     for (let j = 0; j < 3; j++) {
       const p = panel(o, 0, 6.32, 0, 9.87, 9.14, leaves, white, (j * Math.PI) / 3)
       p.castShadow = true
@@ -408,9 +372,16 @@ function roadBoard(o, index) {
 }
 
 function buildStreets(scene) {
-  const tex = noiseTexture(190, 82)
+  const tex = surfaces.asphalt
   tex.anisotropy = 8
-  const mat = new T.MeshPhongMaterial({ map: tex, color: 0x7e7a7c, shininess: 8, specular: 0x121016 })
+  const mat = new T.MeshPhongMaterial({
+    map: tex,
+    bumpMap: surfaces.bump,
+    bumpScale: 0.0028,
+    color: 0xb3b6bc,
+    shininess: 13,
+    specular: 0x19181b,
+  })
   const pos = [],
     idx = [],
     uv = []
@@ -423,7 +394,7 @@ function buildStreets(scene) {
         let x = a.x + sign * w * Math.cos(a.yaw),
           z = a.z - sign * w * Math.sin(a.yaw)
         target.pos.push(x, elevation(x, z) + dy, z)
-        target.uv.push(x * 0.213, z * 0.213)
+        target.uv.push(x * 0.312, z * 0.312)
       }
       let j = target.pos.length / 3 - 2
       if (i) target.idx.push(j - 2, j - 1, j, j, j - 1, j + 1)
@@ -439,7 +410,7 @@ function buildStreets(scene) {
     const first = pos.length / 3
     function vertex(x, z) {
       pos.push(x, elevation(x, z) + 0.024, z)
-      uv.push(x * 0.213, z * 0.213)
+      uv.push(x * 0.312, z * 0.312)
     }
     vertex(j.x, j.z)
     for (let i = 0; i <= 20; i++) {
@@ -458,8 +429,9 @@ function buildStreets(scene) {
     scene.add(o)
     o.receiveShadow = true
     o.castShadow = false
+    return o
   }
-  ground({ pos, idx, uv }, mat)
+  const road = ground({ pos, idx, uv }, mat)
   alt.vertexColors = false
   alt.color.set(0xe5c8ac)
   ground(pavement, alt)
@@ -472,7 +444,7 @@ function buildStreets(scene) {
   const dirt = new T.Mesh(land, new T.MeshLambertMaterial({ color: 0xa6996a }))
   scene.add(dirt)
   dirt.receiveShadow = true
-  return mat
+  return road
 }
 function sloped(parent, r, s, off = 0, angle = 0) {
   const p = r.at(s, off),
@@ -488,7 +460,8 @@ function sloped(parent, r, s, off = 0, angle = 0) {
   return angle ? group(o, 0, 0, 0, angle) : o
 }
 export function city(scene) {
-  const roadMat = buildStreets(scene)
+  const road = buildStreets(scene),
+    roadMat = road.material
   const poolMat = unlit(
     canvas(64, 192, (c, w, h) => {
       const grad = c.createLinearGradient(0, 0, 0, h)
@@ -505,7 +478,7 @@ export function city(scene) {
   )
   const reflections = group(scene)
   boardMat = atlas()
-  facadeMat = facade()
+  facadeMat = surfaces.shops
   leaves = treeTexture()
   frond = palmTexture()
   const actors = [],
@@ -530,8 +503,18 @@ export function city(scene) {
         if (wide && Math.round((s - edge) / 1.497) % 5 < 2)
           box(o, side * half * 0.48, 0.037, 0, 0.093, 0.015, 1.51, 0xe1d6be)
         const curbColor = Math.round((s - edge) / 1.497) % 2 === 0 ? 0x252526 : 0xedaa23
-        box(o, side * (half + 0.107), 0.057, 0, 0.277, 0.281, 1.518, curbColor)
-        box(o, side * (half + 1.865), 0.036, 0, 3.25, 0.25, 1.526, 0xc6ac99)
+        box(
+          o,
+          side * (half + 0.107),
+          0.057,
+          0,
+          0.277,
+          0.281,
+          1.518,
+          curbColor === 0xedaa23 ? 0xffda66 : curbColor,
+          surfaces.plaster,
+        )
+        box(o, side * (half + 1.865), 0.036, 0, 3.25, 0.25, 1.526, 0xd6edff, surfaces.plaster)
         if (isLake) {
           for (let k = 1; k < 4; k++)
             box(o, side * (half + 0.173 + k * 0.83), 0.165, 0, 0.015, 0.008, 1.486, 0x89766e)
@@ -633,7 +616,7 @@ export function city(scene) {
     for (let y of [0.535, 0.926, 1.12]) box(o, 0, y, 0, 0.066, 0.072, 2.516, 0x21323b)
     for (let z = -1; z < 1.2; z += 0.317) box(o, 0, 0.804, z, 0.032, 0.639, 0.022, 0x273a41)
   }
-  for (let z of [-70, -54, 20, 47, 73]) {
+  for (let z of [-70, -54, 24, 47, 73]) {
     tree(group(batch, -8.651, elevation(-8.65, z), z), true, 1.04 + random() * 0.33)
   }
   for (let z of [-51, -23, 6, 33, 62]) {
@@ -661,7 +644,7 @@ export function city(scene) {
     const x = -9 - random() * 120,
       z = -162 - random() * 62
     const H = 4 + random() * 8
-    box(batch, x, H / 2, z, 9, H, 8, pick([0xdfbb93, 0xdb9881, 0xce988e, 0xd6bfae]))
+    box(batch, x, H / 2, z, 9, H, 8, pick([0xdfbb93, 0xdb9881, 0xce988e, 0xd6bfae]), surfaces.plaster)
     box(batch, x, H, z, 9.31, 0.4, 8.2, 0x8e6558)
     for (let m = -1; m < 2; m++)
       for (let j = 2; j < H; j += 3) box(batch, x + m * 2.44, j, z + 4.04, 1.37, 1.5, 0.19, 0x46353a)
@@ -744,17 +727,18 @@ export function city(scene) {
   bake(reflections, 70)
   return {
     actors,
+    road,
     lamps,
     update(day, wet) {
       reflections.visible = wet
-      poolMat.opacity = 0.68 - 0.49 * day
+      poolMat.opacity = 0.46 - 0.33 * day
       glowMat.opacity = 0.07 + 0.91 * (1 - day)
       boardMat.emissive.setScalar((1 - day) * 0.081)
-      facadeMat.emissiveMap = facadeMat.map
-      facadeMat.emissive.setScalar((1 - day) * 0.612)
+
       roadMat.specular.set(wet ? 0x9eacc7 : 0x131012)
-      roadMat.shininess = wet ? 32 : 8
-      roadMat.color.set(wet ? 0x555a68 : 0x7e7a7c)
+      roadMat.shininess = wet ? 76 : 17
+      roadMat.bumpScale = wet ? 0.0011 : 0.0031
+      roadMat.color.set(wet ? 0x7b869b : 0xb5bac4)
     },
   }
 }

@@ -1,15 +1,5 @@
-import {
-  clamp,
-  lerp,
-  dist,
-  nearest,
-  route,
-  elevation,
-  bumps,
-  islands,
-  stops,
-  services,
-} from './roads.js'
+import { advance, dynamics } from './dynamics.js'
+import { clamp, dist, nearest, route, stops, services } from './roads.js'
 export const weatherNames = ['Clear', 'Hazy', 'Monsoon', 'Overcast']
 export const modeNames = ['Shift mode', 'Free roam']
 export function period(t) {
@@ -53,6 +43,16 @@ export function createDriver(sound) {
     brake: false,
     throttle: false,
     bounce: 0,
+    parked: [],
+    motion: dynamics(),
+    shock(speed) {
+      sound.tone(119, 0.096 + Math.min(0.18, speed * 0.011), 0.242, 'triangle', 0, 39)
+      sound.tone(91, 0.118, 0.189, 'triangle', 1.969 / Math.max(1, speed), 35)
+      if (speed > 9) {
+        p.condition = Math.max(0, p.condition - 2)
+        notify('Slow down for speed breakers')
+      }
+    },
     mode: 0,
     weather: 0,
     autoWeather: true,
@@ -80,8 +80,7 @@ export function createDriver(sound) {
     waypoint,
   }
   const p = state
-  let bumpTime = -2,
-    impactTime = -2,
+  let impactTime = -2,
     weatherAt = 153,
     lastSave = 0,
     voiceAt = 0,
@@ -134,7 +133,8 @@ export function createDriver(sound) {
     p.y = a.y
     p.yaw = a.yaw + (direction < 0 ? Math.PI : 0)
     p.speed = 0
-    p.steer = 0
+    p.steer = p.bounce = 0
+    p.motion = dynamics()
     locate()
     notify('Back on the road')
   }
@@ -233,70 +233,12 @@ export function createDriver(sound) {
         lastSave = p.tm
       }
     }
-    const go = keys.has('KeyW'),
-      back = keys.has('KeyS'),
-      wet = p.weather === 2,
-      space = keys.has('Space')
-    const turn = Number(keys.has('KeyA')) - Number(keys.has('KeyD'))
-    p.brake = space || (back && p.speed > 0) || (go && p.speed < 0)
-    p.throttle = go || back
-    const grip = wet ? 0.69 : 1,
-      max = p.fuel <= 0 || p.condition <= 0 ? 2.4 : 11 + p.condition * 0.083
-    const accel = p.brake
-      ? (space ? 15.55 : 10.54) * grip
-      : go
-        ? 5.49
-        : back
-          ? 3.82
-          : 1.47 + Math.abs(p.speed) * 0.043
     const oldSpeed = p.speed
-    if (p.brake || (!go && !back)) p.speed -= Math.sign(p.speed) * Math.min(Math.abs(p.speed), dt * accel)
-    else p.speed = clamp(p.speed + (go ? 1 : -1) * dt * accel, -Math.min(max, 6), max)
-    if (space && Math.abs(oldSpeed) > 9 && p.tm - voiceAt > 1.2) {
-      sound.tone(1600, 0.057, 0.36, 'sawtooth', 0, 370)
+    advance(p, dt, keys)
+    if (keys.has('Space') && Math.abs(oldSpeed) > 9 && p.tm - voiceAt > 1.2) {
+      sound.tone(1260, 0.051, 0.41, 'sawtooth', 0, 285)
       voiceAt = p.tm
     }
-    p.steer = lerp(p.steer, turn, clamp(dt * grip * 7.75))
-    p.signal = keys.has('KeyQ') ? -1 : keys.has('KeyR') ? 1 : -turn
-    p.yaw +=
-      p.steer *
-      clamp(Math.abs(p.speed) / 3.33) *
-      Math.sign(p.speed) *
-      dt *
-      (1.74 - 0.041 * Math.abs(p.speed)) *
-      grip
-    if (p.speed) {
-      const travel = p.speed * dt,
-        nx = p.x - Math.sin(p.yaw) * travel,
-        nz = p.z - Math.cos(p.yaw) * travel
-      const r = nearest(nx, nz)
-      if (r.d > r.road.w / 2 - 0.328 || islands.some((a) => dist({ x: nx, z: nz }, a) < 2.686)) {
-        if (Math.abs(p.speed) > 4.6) hit('Curb strike • Auto damaged', 3)
-        else p.speed = 0
-        if (r.d > r.road.w / 2 - 0.328) {
-          const inv = (r.road.w / 2 - 0.348) / r.d
-          p.x = r.x + (nx - r.x) * inv
-          p.z = r.z + (nz - r.z) * inv
-        }
-      } else {
-        p.x = nx
-        p.z = nz
-      }
-      p.y = elevation(p.x, p.z)
-      p.fuel = Math.max(0, p.fuel - Math.abs(travel) * 0.027)
-      p.condition = Math.max(0, p.condition - Math.abs(travel) * 0.0019)
-      for (const b of bumps)
-        if (r.road === b.road && Math.abs(r.s - b.s) < 0.534 && p.tm - bumpTime > 1.3) {
-          bumpTime = p.tm
-          p.bounce = 0.042 + Math.abs(p.speed) * 0.006
-          sound.tone(124, 0.194, 0.22, 'triangle', 0, 39)
-          if (Math.abs(p.speed) > 9) {
-            p.condition = Math.max(0, p.condition - 2)
-            notify('Slow down for speed breakers')
-          }
-        }
-    }
-    p.bounce *= Math.exp(-dt * 8)
     if (p.tm > goalAt) {
       locate()
       goalAt = p.tm + 0.125

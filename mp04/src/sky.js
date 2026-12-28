@@ -1,5 +1,6 @@
+import { surfaces } from './materials.js'
 import * as T from 'three'
-import { group, box, cyl, ball, rod, bake, solid, bright, glowMat, canvas } from './art.js'
+import { group, box, bake, bright, canvas } from './art.js'
 import { clamp, lerp, random, TAU, pick } from './roads.js'
 const vertex = `
  varying vec3 world;
@@ -12,7 +13,23 @@ const common = `
  varying vec3 world;
  uniform vec3 sun,zenith,horizon,lightCol;
  uniform float day,time,cloud,golden;
- uniform sampler2D noiseMap;
+ uniform sampler2D noiseMap,shoreMap;
+ uniform float mist;
+ vec4 coast(vec3 ray,vec3 origin){
+   float b=dot(origin.xz,ray.xz);
+   float a=max(.00001,dot(ray.xz,ray.xz));
+   float t=(-b+sqrt(max(0.,b*b-a*(dot(origin.xz,origin.xz)-40000.))))/a;
+   vec3 pt=origin+ray*t;
+   float h=(pt.y+1.2)/41.;
+   if(h>1.||pt.x>-7.||t<=0.)return vec4(0.);
+   float x=atan(pt.z,-pt.x)*1.43+.46;
+   vec4 c=texture2D(shoreMap,vec2(x,clamp(h,0.005,.995)));
+   vec3 warm=mix(vec3(1.),vec3(1.35,.86,.62),golden);
+   vec3 town=c.rgb*warm*(.082+.94*day);
+   town+=pow(c.r,6.)*vec3(1.,.58,.2)*(1.-day);
+   float haze=clamp(.16+mist*.95+t*.0006,.16,.98);
+   return vec4(mix(town,horizon,haze),c.a);
+ }
  float noise(vec2 p){return texture2D(noiseMap,p/256.).r;}
  float fbm(vec2 p){
   float v=0.;float f=.54;
@@ -49,6 +66,10 @@ const frag =
    float star=noise(floor(s)+.5);
    col+=step(.995,star)*(1.-day)*(1.-cloud)*smoothstep(.12,.45,d.y)*max(0.,1.-length(fract(s)-.5)*3.);
   }
+  if(d.y<.35 && cameraPosition.x<45. && abs(cameraPosition.z)<190.){
+   vec4 bank=coast(d,cameraPosition);
+   col=mix(col,bank.rgb,bank.a);
+  }
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
  }`
@@ -61,6 +82,8 @@ const waterFrag =
   float w=noise(p+time*.53)+.5*noise(p*2.1-vec2(0.,time*.8))+.35*noise(p*4.+time);
   vec3 refl=normalize(vec3(v.x+(w-.89)*.18,-v.y+(w-.88)*.31,v.z));
   vec3 col=sky(refl);
+  vec4 bank=coast(refl,world);
+  col=mix(col,bank.rgb,bank.a*.84);
   col=mix(col,vec3(.025,.145,.175)*(.12+.88*day),clamp(.35-v.y*1.4+(w-.87)*.58,.12,.9));
   float s=max(0.,dot(refl,sun));
   col+=lightCol*(pow(s,1150.)*4.2+pow(s,220.)*.63);
@@ -81,6 +104,8 @@ export function createSky(scene, camera, renderer, low) {
   noise.wrapS = noise.wrapT = T.RepeatWrapping
   noise.magFilter = noise.minFilter = T.LinearFilter
   noise.colorSpace = T.NoColorSpace
+  surfaces.shore.wrapS = T.MirroredRepeatWrapping
+  surfaces.shore.needsUpdate = true
   const u = {}
   for (const [k, v] of Object.entries({
     sun: new T.Vector3(),
@@ -92,6 +117,8 @@ export function createSky(scene, camera, renderer, low) {
     golden: 1,
     cloud: 0,
     noiseMap: noise,
+    shoreMap: surfaces.shore,
+    mist: 0,
   }))
     u[k] = { value: v }
   const dome = new T.Mesh(
@@ -139,6 +166,9 @@ export function createSky(scene, camera, renderer, low) {
     let g = new T.BufferGeometry()
     g.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
     g.setIndex(indices)
+    // Leave the lake-facing sector open for the distant shore in the sky shader.
+    const culled = indices.filter((_, j) => positions[3 * indices[Math.floor(j / 3) * 3]] > -6)
+    g.setIndex(culled)
     const ridge = new T.Mesh(
       g,
       new T.MeshBasicMaterial({
@@ -156,7 +186,7 @@ export function createSky(scene, camera, renderer, low) {
       x = 127 + Math.cos(a) * r,
       z = Math.sin(a) * r
     if (x > -15 && x < 335 && z > -242 && z < 262) continue
-    if (x < -30 && x > -90 && Math.abs(z) < 170) continue
+    if (x < 0) continue
     if (x < -60 && x > -185 && z < -60 && z > -166) z = -170 - Math.abs(z % 52)
     const h = 4 + random() ** 2 * 16
     box(
@@ -213,6 +243,7 @@ export function createSky(scene, camera, renderer, low) {
     u.golden.value = golden
     u.time.value = tm
     u.cloud.value = cloud
+    u.mist.value = mist
     const color = (n, d, e, o) =>
       new T.Color(n).lerp(new T.Color(d).lerp(new T.Color(e), golden).lerp(new T.Color(o), cloud), day)
     const zen = u.zenith.value.copy(color(0x08102b, 0x2287cd, 0x5279a5, 0x687e98))
@@ -221,13 +252,13 @@ export function createSky(scene, camera, renderer, low) {
       .copy(new T.Color(0xfff6de).lerp(new T.Color(0xffae56), golden))
       .multiplyScalar((1 - cloud) ** 2)
     scene.fog.color.copy(horizon)
-    scene.fog.density = 0.0056 + mist * 0.0205 + (1 - day) * 0.002
+    scene.fog.density = 0.00455 + mist * 0.0205 + (1 - day) * 0.002
     dome.position.copy(camera.position)
     hemi.color.copy(color(0xa5c2ff, 0xfffbff, 0xffecdd, 0xdfe8f7))
     hemi.groundColor.copy(color(0x635282, 0x998881, 0xab8485, 0x88838f))
-    hemi.intensity = 0.62 + day * (1.26 + 0.38 * cloud)
+    hemi.intensity = 0.57 + day * (1.12 + 0.38 * cloud)
     key.color.copy(color(0x729bff, 0xfff6df, 0xffbc73, 0xe0efff))
-    key.intensity = (0.75 + day * 2.27) * (1 - 0.92 * cloud)
+    key.intensity = (0.75 + day * 3.34) * (1 - 0.92 * cloud)
     key.target.position.set(Math.round(player.x), player.y, Math.round(player.z))
     key.position.copy(key.target.position).addScaledVector(dir, s < 0 ? -78 : 78)
     key.position.y = Math.max(key.position.y, player.y + 12)

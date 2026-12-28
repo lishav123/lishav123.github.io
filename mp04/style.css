@@ -445,8 +445,8 @@ button.glass:hover,
 #gear {
   position: absolute;
   top: 87px;
-  left: 155px;
-  width: 21px;
+  left: 152px;
+  width: 26px;
   height: 23px;
   border: 1px solid #ffce51ad;
   color: var(--gold);

@@ -5,7 +5,6 @@ import {
   services,
   allStops,
   TAU,
-  clamp,
   dist,
   lake,
   hill,
@@ -285,6 +284,8 @@ export function createHud(p, sound, actions, keys) {
      ['H', 'Horn'],
      ['Q / R', 'Left / right indicator'],
      ['C', 'Cycle through three views'],
+     ['Drag', 'Look around the auto'],
+     ['Wheel', 'Zoom the chase camera'],
      ['M', 'Map and waypoints'],
      ['Esc', 'Pause or resume'],
    ]
@@ -383,7 +384,7 @@ export function createHud(p, sound, actions, keys) {
       gauge(sp)
       prev = sp
     }
-    set('gear', !sp ? 'N' : p.speed < 0 ? 'R' : 'D')
+    set('gear', !sp ? 'N' : p.speed < 0 ? 'R' : 'D' + p.motion.gear)
     for (const [id, n] of [
       ['fuel', p.fuel],
       ['health', p.condition],

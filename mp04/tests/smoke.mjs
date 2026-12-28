@@ -23,8 +23,8 @@ function position(s) {
 }
 p.started = true
 console.log('start', p.goal.name, p.distance)
-hold('KeyW', 3)
-hold('Space', 1.2)
+hold('KeyW', 4.23)
+hold('Space', 1.9)
 console.log('stop', p.z, p.speed, p.near?.name)
 assert.equal(p.near, stops[0])
 p.interact()
