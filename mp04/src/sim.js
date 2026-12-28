@@ -9,9 +9,6 @@ import {
   islands,
   stops,
   services,
-  allStops,
-  roadBy,
-  TAU,
 } from './roads.js'
 export const weatherNames = ['Clear', 'Hazy', 'Monsoon', 'Overcast']
 export const modeNames = ['Shift mode', 'Free roam']
@@ -129,13 +126,16 @@ export function createDriver(sound) {
     notify(p.mode ? 'Free roam • Explore Bhopal' : 'Shift started • Look for a waving rider')
   }
   function reset() {
-    const a = p.road.road.at(clamp(p.road.s, 9, p.road.road.length - 9), -p.road.road.w * 0.27)
+    const { road, s, yaw } = nearest(p.x, p.z)
+    const direction = Math.cos(p.yaw - yaw) < 0 ? -1 : 1
+    const a = road.at(clamp(s, 9, road.length - 9), -direction * road.w * 0.27)
     p.x = a.x
     p.z = a.z
     p.y = a.y
-    p.yaw = a.yaw
+    p.yaw = a.yaw + (direction < 0 ? Math.PI : 0)
     p.speed = 0
     p.steer = 0
+    locate()
     notify('Back on the road')
   }
   function waypoint(s) {
@@ -147,7 +147,6 @@ export function createDriver(sound) {
   function locate() {
     const r = nearest(p.x, p.z)
     p.road = r.road
-    p.location = r
     const closest = (list) => list.reduce((a, b) => (!a || dist(p, b) < dist(p, a) ? b : a), null)
     const service = closest(services)
     const hail = closest(stops.filter((s) => !(s.cooldown > p.tm)))

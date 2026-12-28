@@ -59,3 +59,14 @@ for (const a of [...stops, ...services])
     assert.ok(a === b || r.length > 1)
   }
 console.log('pass', roads.length, 'roads', stops.length, 'passengers', services.length, 'CNG')
+for (const road of roads) {
+  for (const dir of [-1, 1]) {
+    const q = road.at(road.length / 2, 0)
+    Object.assign(p, { x: q.x, z: q.z, yaw: q.yaw + (dir < 0 ? Math.PI : 0), speed: 9 })
+    p.reset()
+    assert.equal(p.road, road)
+    assert.equal(p.speed, 0)
+    assert.ok(Number.isFinite(p.y) && Math.abs(Math.cos(p.yaw - q.yaw) - dir) < 0.01)
+  }
+}
+console.log('pass', roads.length * 2, 'road resets')
